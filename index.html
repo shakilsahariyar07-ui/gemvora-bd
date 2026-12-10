@@ -4,185 +4,176 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GEMVORA BD | Gaming Store</title>
-
+<title>GEMVORA BD - Diamond Store</title>
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#0b1020;
+ color:white;
 }
-
-body {
-  background: #090d1b;
-  color: white;
-  font-family: Arial, sans-serif;
+header{
+ background:#151d35;
+ padding:22px 12px;
+ text-align:center;
+ border-bottom:2px solid #00d9ff;
 }
-
-header {
-  background: #151c32;
-  padding: 20px;
-  text-align: center;
-  border-bottom: 2px solid #00e5ff;
+header h1{color:#00e5ff;margin:0}
+header p{color:#bbb}
+.hero{
+ text-align:center;
+ padding:35px 15px;
+ background:linear-gradient(135deg,#152b55,#101020);
 }
-
-header h1 {
-  color: #00e5ff;
-  font-size: 30px;
+.hero h2{color:#00e5ff;font-size:27px}
+.hero button,.order{
+ background:#00d9ff;
+ color:#07101e;
+ border:0;
+ padding:12px 25px;
+ border-radius:8px;
+ font-weight:bold;
+ cursor:pointer;
 }
-
-header p {
-  color: #bbb;
-  margin-top: 8px;
+.container{
+ max-width:950px;
+ margin:auto;
+ padding:20px;
 }
-
-.hero {
-  text-align: center;
-  padding: 65px 15px;
-  background: linear-gradient(135deg,#151c42,#30205b);
+.container h2{text-align:center;color:#00e5ff}
+.products{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:15px;
 }
-
-.hero h2 {
-  color: #00e5ff;
-  font-size: 29px;
-  margin-bottom: 15px;
+.card{
+ background:#19233e;
+ padding:20px 10px;
+ border-radius:12px;
+ text-align:center;
+ border:1px solid #30466b;
 }
-
-.hero p {
-  color: #ddd;
-  line-height: 1.7;
+.card h3{color:#00e5ff}
+.price{font-size:20px;color:#00ff9d}
+.card button{
+ background:#00d9ff;
+ border:0;
+ padding:10px 18px;
+ border-radius:7px;
+ font-weight:bold;
+ cursor:pointer;
 }
-
-.section {
-  padding: 35px 15px;
-  text-align: center;
+input{
+ width:100%;
+ padding:13px;
+ margin:8px 0;
+ border-radius:7px;
+ border:1px solid #52617d;
+ background:#17213a;
+ color:white;
 }
-
-.section h2 {
-  color: #00e5ff;
-  margin-bottom: 25px;
-}
-
-.games {
-  display: grid;
-  grid-template-columns: repeat(2,1fr);
-  gap: 15px;
-  max-width: 650px;
-  margin: auto;
-}
-
-.game {
-  background: #19223b;
-  padding: 25px 10px;
-  border: 1px solid #344366;
-  border-radius: 15px;
-}
-
-.game .emoji {
-  font-size: 38px;
-  margin-bottom: 12px;
-}
-
-.game h3 {
-  margin-bottom: 10px;
-}
-
-.game p {
-  color: #aaa;
-  font-size: 13px;
-}
-
-.btn {
-  display: inline-block;
-  background: #00e5ff;
-  color: #09101c;
-  padding: 11px 20px;
-  border-radius: 8px;
-  text-decoration: none;
-  font-weight: bold;
-  margin-top: 15px;
-}
-
-.contact {
-  text-align: center;
-  padding: 35px 15px;
-  background: #151c32;
-}
-
-.contact p {
-  color: #ccc;
-  margin-top: 12px;
-}
-
-footer {
-  text-align: center;
-  padding: 20px;
-  color: #888;
+footer{
+ text-align:center;
+ padding:25px;
+ background:#151d35;
+ color:#aaa;
+ margin-top:30px;
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <h1>GEMVORA BD</h1>
-  <p>Your Trusted Gaming Top-Up Store</p>
+<h1>💎 GEMVORA BD</h1>
+<p>Free Fire Diamond Top-Up Store</p>
 </header>
 
 <section class="hero">
-  <h2>WELCOME TO GEMVORA BD</h2>
-  <p>আপনার পছন্দের গেমের Top-Up এখন আরও সহজে!</p>
-  <a href="#games" class="btn">Explore Games</a>
+<h2>Welcome To GEMVORA BD</h2>
+<p>আপনার পছন্দের Diamond কিনুন সহজেই!</p>
+<button onclick="document.getElementById('products').scrollIntoView()">
+Buy Diamonds
+</button>
 </section>
 
-<section class="section" id="games">
-  <h2>🎮 OUR GAMES</h2>
+<div class="container" id="products">
+<h2>💎 Diamond Packages</h2>
+<div class="products">
 
-  <div class="games">
+<div class="card">
+<h3>25 Diamonds</h3>
+<p class="price">৳ 25</p>
+<button onclick="selectPack('25 Diamonds')">Buy Now</button>
+</div>
 
-    <div class="game">
-      <div class="emoji">🔥</div>
-      <h3>Free Fire</h3>
-      <p>Diamond Top-Up</p>
-      <a href="#contact" class="btn">Order Now</a>
-    </div>
+<div class="card">
+<h3>50 Diamonds</h3>
+<p class="price">৳ 40</p>
+<button onclick="selectPack('50 Diamonds')">Buy Now</button>
+</div>
 
-    <div class="game">
-      <div class="emoji">🎯</div>
-      <h3>PUBG Mobile</h3>
-      <p>UC Top-Up</p>
-      <a href="#contact" class="btn">Order Now</a>
-    </div>
+<div class="card">
+<h3>115 Diamonds</h3>
+<p class="price">৳ 80</p>
+<button onclick="selectPack('115 Diamonds')">Buy Now</button>
+</div>
 
-    <div class="game">
-      <div class="emoji">⚽</div>
-      <h3>eFootball</h3>
-      <p>Coin Top-Up</p>
-      <a href="#contact" class="btn">Order Now</a>
-    </div>
+<div class="card">
+<h3>240 Diamonds</h3>
+<p class="price">৳ 160</p>
+<button onclick="selectPack('240 Diamonds')">Buy Now</button>
+</div>
 
-    <div class="game">
-      <div class="emoji">🎮</div>
-      <h3>Other Games</h3>
-      <p>Gaming Services</p>
-      <a href="#contact" class="btn">Order Now</a>
-    </div>
+<div class="card">
+<h3>355 Diamonds</h3>
+<p class="price">৳ 240</p>
+<button onclick="selectPack('355 Diamonds')">Buy Now</button>
+</div>
 
-  </div>
-</section>
+<div class="card">
+<h3>610 Diamonds</h3>
+<p class="price">৳ 400</p>
+<button onclick="selectPack('610 Diamonds')">Buy Now</button>
+</div>
 
-<section class="contact" id="contact">
-  <h2>CONTACT US</h2>
-  <p>GEMVORA BD-এর সাথে যোগাযোগ করুন।</p>
-  <a href="https://www.facebook.com/" class="btn">
-    Facebook
-  </a>
-</section>
+</div>
+</div>
+
+<div class="container">
+<h2>📦 Place Your Order</h2>
+<form onsubmit="sendOrder(event)">
+<input id="player" placeholder="Enter Free Fire Player ID" required>
+<input id="pack" placeholder="Selected Diamond Package" required readonly>
+<button class="order" type="submit">Confirm Order</button>
+</form>
+</div>
 
 <footer>
-  © 2026 GEMVORA BD. All Rights Reserved.
+<p>© 2026 GEMVORA BD</p>
+<p>All Rights Reserved</p>
 </footer>
+
+<script>
+function selectPack(name){
+ document.getElementById('pack').value=name;
+ document.getElementById('player').scrollIntoView();
+}
+
+function sendOrder(event){
+ event.preventDefault();
+
+ const player=document.getElementById('player').value;
+ const pack=document.getElementById('pack').value;
+
+ const message=
+ `GEMVORA BD Order%0APlayer ID: ${encodeURIComponent(player)}%0APackage: ${encodeURIComponent(pack)}`;
+
+ const phone="8801XXXXXXXXX";
+
+ window.open("https://wa.me/"+phone+"?text="+message,"_blank");
+}
+</script>
 
 </body>
 </html>
-
