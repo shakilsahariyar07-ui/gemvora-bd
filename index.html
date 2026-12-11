@@ -5,6 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>GEMVORA BD - Diamond Store</title>
+
 <style>
 *{box-sizing:border-box}
 body{
@@ -27,11 +28,11 @@ header p{color:#bbb}
  background:linear-gradient(135deg,#152b55,#101020);
 }
 .hero h2{color:#00e5ff;font-size:27px}
-.hero button,.order{
+button{
  background:#00d9ff;
  color:#07101e;
  border:0;
- padding:12px 25px;
+ padding:12px 20px;
  border-radius:8px;
  font-weight:bold;
  cursor:pointer;
@@ -56,15 +57,7 @@ header p{color:#bbb}
 }
 .card h3{color:#00e5ff}
 .price{font-size:20px;color:#00ff9d}
-.card button{
- background:#00d9ff;
- border:0;
- padding:10px 18px;
- border-radius:7px;
- font-weight:bold;
- cursor:pointer;
-}
-input{
+input,select{
  width:100%;
  padding:13px;
  margin:8px 0;
@@ -73,6 +66,14 @@ input{
  background:#17213a;
  color:white;
 }
+.payment-info{
+ background:#19233e;
+ padding:15px;
+ margin:15px 0;
+ border-radius:10px;
+ text-align:center;
+}
+.payment-info h3{color:#00e5ff}
 footer{
  text-align:center;
  padding:25px;
@@ -82,6 +83,7 @@ footer{
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -142,46 +144,37 @@ Buy Diamonds
 
 <div class="container">
 <h2>📦 Place Your Order</h2>
+
 <form onsubmit="sendOrder(event)">
+
 <input id="player" placeholder="Enter Free Fire Player ID" required>
+
 <input id="pack" placeholder="Selected Diamond Package" required readonly>
+
 <div class="payment-info">
-  <h3>পেমেন্ট করুন</h3>
+<h3>পেমেন্ট করুন</h3>
 
-  <h4>🩷 bKash Personal</h4>
-  <p>01305770348</p>
-  <button type="button" onclick="navigator.clipboard.writeText('01305770348')">Copy bKash</button>
+<h4>🩷 bKash Personal</h4>
+<p>01305770348</p>
+<button type="button" onclick="copyNumber('01305770348')">Copy bKash</button>
 
-  <h4>🧡 Nagad Personal</h4>
-  <p>01616986127</p>
-  <button type="button" onclick="navigator.clipboard.writeText('01616986127')">Copy Nagad</button>
-</div>
-<div class="payment-info">
-  <h3>Payment Information</h3>
-
-  <p><b>bKash Personal</b></p>
-  <p>01305770348</p>
-  <button type="button" onclick="navigator.clipboard.writeText('01305770348')">
-    Copy bKash Number
-  </button>
-
-  <p><b>Nagad Personal</b></p>
-  <p>01616986127</p>
-  <button type="button" onclick="navigator.clipboard.writeText('01616986127')">
-    Copy Nagad Number
-  </button>
+<h4>🧡 Nagad Personal</h4>
+<p>01616986127</p>
+<button type="button" onclick="copyNumber('01616986127')">Copy Nagad</button>
 </div>
 
 <label>Payment Method</label>
 <select id="payment" required>
-  <option value="">Select Payment</option>
-  <option value="bKash">bKash</option>
-  <option value="Nagad">Nagad</option>
+<option value="">Select Payment</option>
+<option value="bKash">bKash</option>
+<option value="Nagad">Nagad</option>
 </select>
+
 <input id="sender" type="tel" placeholder="Your Payment Number" required>
 <input id="trxid" type="text" placeholder="Transaction ID" required>
 
-< button class="order" type="submit">Confirm Order</button>
+<button class="order" type="submit">Confirm Order</button>
+
 </form>
 </div>
 
@@ -193,32 +186,36 @@ Buy Diamonds
 <script>
 function selectPack(name){
  document.getElementById('pack').value=name;
- document.getElementById('player').scrollIntoView();
+ document.getElementById('player').scrollIntoView({behavior:'smooth'});
+}
+
+function copyNumber(number){
+ navigator.clipboard.writeText(number)
+ .then(()=>alert('Number copied!'))
+ .catch(()=>alert('Copy হয়নি। নম্বরটি হাতে কপি করুন।'));
 }
 
 function sendOrder(event){
-  event.preventDefault();
+ event.preventDefault();
 
-  const player = document.getElementById('player').value;
-  const pack = document.getElementById('pack').value;
-  const payment = document.getElementById('payment').value;
-  const sender = document.getElementById('sender').value;
-  const trxid = document.getElementById('trxid').value;
+ const player=document.getElementById('player').value;
+ const pack=document.getElementById('pack').value;
+ const payment=document.getElementById('payment').value;
+ const sender=document.getElementById('sender').value;
+ const trxid=document.getElementById('trxid').value;
 
-  const message =
-    `GEMVORA BD Order
+ const message=`GEMVORA BD Order
 Player ID: ${player}
 Diamond Pack: ${pack}
 Payment Method: ${payment}
 Sender Number: ${sender}
 Transaction ID: ${trxid}`;
 
-  const phone = "8801305770348";
+ const phone="8801305770348";
 
-  window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(message), "_blank");
+ window.location.href="https://wa.me/"+phone+"?text="+encodeURIComponent(message);
 }
 </script>
-
 
 </body>
 </html>
