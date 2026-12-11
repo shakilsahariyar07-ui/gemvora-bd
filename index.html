@@ -145,7 +145,17 @@ Buy Diamonds
 <form onsubmit="sendOrder(event)">
 <input id="player" placeholder="Enter Free Fire Player ID" required>
 <input id="pack" placeholder="Selected Diamond Package" required readonly>
-<button class="order" type="submit">Confirm Order</button>
+
+<label>Payment Method</label>
+<select id="payment" required>
+  <option value="">Select Payment</option>
+  <option value="bKash">bKash</option>
+  <option value="Nagad">Nagad</option>
+</select>
+<input id="sender" type="tel" placeholder="Your Payment Number" required>
+<input id="trxid" type="text" placeholder="Transaction ID" required>
+
+< button class="order" type="submit">Confirm Order</button>
 </form>
 </div>
 
@@ -161,19 +171,28 @@ function selectPack(name){
 }
 
 function sendOrder(event){
- event.preventDefault();
+  event.preventDefault();
 
- const player=document.getElementById('player').value;
- const pack=document.getElementById('pack').value;
+  const player = document.getElementById('player').value;
+  const pack = document.getElementById('pack').value;
+  const payment = document.getElementById('payment').value;
+  const sender = document.getElementById('sender').value;
+  const trxid = document.getElementById('trxid').value;
 
- const message=
- `GEMVORA BD Order%0APlayer ID: ${encodeURIComponent(player)}%0APackage: ${encodeURIComponent(pack)}`;
+  const message =
+    `GEMVORA BD Order
+Player ID: ${player}
+Diamond Pack: ${pack}
+Payment Method: ${payment}
+Sender Number: ${sender}
+Transaction ID: ${trxid}`;
 
- const phone=+8801305770348
+  const phone = "8801305770348";
 
- window.open("https://wa.me/"+phone+"?text="+message,"_blank");
+  window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(message), "_blank");
 }
 </script>
+
 
 </body>
 </html>
