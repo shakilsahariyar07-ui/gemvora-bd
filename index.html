@@ -11,75 +11,107 @@
 body{
  margin:0;
  font-family:Arial,sans-serif;
- background:#0b1020;
+ background:#090711;
  color:white;
 }
 header{
- background:#151d35;
- padding:22px 12px;
- text-align:center;
- border-bottom:2px solid #00d9ff;
+ padding:20px 15px;
+ background:#100c1d;
+ border-bottom:1px solid #713cff;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
 }
-header h1{color:#00e5ff;margin:0}
-header p{color:#bbb}
+header h1{
+ margin:0;
+ color:#b58aff;
+ font-size:23px;
+}
+header p{margin:5px 0 0;color:#aaa;font-size:12px}
+.logo{font-size:27px}
 .hero{
  text-align:center;
- padding:35px 15px;
- background:linear-gradient(135deg,#152b55,#101020);
+ padding:55px 15px;
+ background:radial-gradient(circle at top,#39206b,#100c1d 70%);
 }
-.hero h2{color:#00e5ff;font-size:27px}
-button{
- background:#00d9ff;
- color:#07101e;
+.hero h2{font-size:30px;color:#d1b5ff}
+.hero p{color:#ccc}
+.hero button,.card button,.order{
+ background:linear-gradient(135deg,#9b5cff,#6528df);
+ color:white;
  border:0;
- padding:12px 20px;
- border-radius:8px;
+ padding:13px 22px;
+ border-radius:9px;
  font-weight:bold;
  cursor:pointer;
 }
 .container{
  max-width:950px;
  margin:auto;
- padding:20px;
+ padding:25px 15px;
 }
-.container h2{text-align:center;color:#00e5ff}
+.container h2{
+ text-align:center;
+ color:#c39aff;
+ margin-bottom:25px;
+}
 .products{
  display:grid;
- grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
- gap:15px;
+ grid-template-columns:repeat(2,1fr);
+ gap:14px;
 }
 .card{
- background:#19233e;
+ background:linear-gradient(145deg,#201632,#120e20);
+ border:1px solid #51317d;
  padding:20px 10px;
- border-radius:12px;
+ border-radius:15px;
  text-align:center;
- border:1px solid #30466b;
+ box-shadow:0 5px 18px #0005;
 }
-.card h3{color:#00e5ff}
-.price{font-size:20px;color:#00ff9d}
+.diamond{font-size:32px}
+.card h3{color:#d0b2ff}
+.price{
+ font-size:22px;
+ color:#b9ffdc;
+ font-weight:bold;
+}
+.card button{width:100%;padding:11px 5px}
 input,select{
  width:100%;
- padding:13px;
+ padding:14px;
  margin:8px 0;
- border-radius:7px;
- border:1px solid #52617d;
- background:#17213a;
+ border-radius:8px;
+ border:1px solid #60458b;
+ background:#171125;
  color:white;
 }
 .payment-info{
- background:#19233e;
- padding:15px;
+ background:#1a1328;
+ border:1px solid #51317d;
+ padding:17px;
  margin:15px 0;
- border-radius:10px;
+ border-radius:12px;
  text-align:center;
 }
-.payment-info h3{color:#00e5ff}
+.payment-info h3{color:#c39aff}
+.payment-info button{
+ background:#6e39c8;
+ color:white;
+ border:0;
+ padding:10px 15px;
+ border-radius:7px;
+}
+.order{width:100%;margin-top:12px}
 footer{
  text-align:center;
  padding:25px;
- background:#151d35;
+ background:#100c1d;
  color:#aaa;
  margin-top:30px;
+ border-top:1px solid #51317d;
+}
+@media(min-width:600px){
+ .products{grid-template-columns:repeat(3,1fr)}
 }
 </style>
 </head>
@@ -87,15 +119,18 @@ footer{
 <body>
 
 <header>
+<div>
 <h1>💎 GEMVORA BD</h1>
-<p>Free Fire Diamond Top-Up Store</p>
+<p>YOUR GAMING TOP-UP STORE</p>
+</div>
+<div class="logo">🎮</div>
 </header>
 
 <section class="hero">
-<h2>Welcome To GEMVORA BD</h2>
-<p>আপনার পছন্দের Diamond কিনুন সহজেই!</p>
-<button onclick="document.getElementById('products').scrollIntoView()">
-Buy Diamonds
+<h2>Level Up Your Game!</h2>
+<p>আপনার পছন্দের Free Fire Diamond কিনুন সহজেই।</p>
+<button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+BUY DIAMONDS
 </button>
 </section>
 
@@ -104,36 +139,42 @@ Buy Diamonds
 <div class="products">
 
 <div class="card">
+<div class="diamond">💎</div>
 <h3>25 Diamonds</h3>
 <p class="price">৳ 25</p>
 <button onclick="selectPack('25 Diamonds')">Buy Now</button>
 </div>
 
 <div class="card">
+<div class="diamond">💎</div>
 <h3>50 Diamonds</h3>
 <p class="price">৳ 40</p>
 <button onclick="selectPack('50 Diamonds')">Buy Now</button>
 </div>
 
 <div class="card">
+<div class="diamond">💎</div>
 <h3>115 Diamonds</h3>
 <p class="price">৳ 80</p>
 <button onclick="selectPack('115 Diamonds')">Buy Now</button>
 </div>
 
 <div class="card">
+<div class="diamond">💎</div>
 <h3>240 Diamonds</h3>
 <p class="price">৳ 160</p>
 <button onclick="selectPack('240 Diamonds')">Buy Now</button>
 </div>
 
 <div class="card">
+<div class="diamond">💎</div>
 <h3>355 Diamonds</h3>
 <p class="price">৳ 240</p>
 <button onclick="selectPack('355 Diamonds')">Buy Now</button>
 </div>
 
 <div class="card">
+<div class="diamond">💎</div>
 <h3>610 Diamonds</h3>
 <p class="price">৳ 400</p>
 <button onclick="selectPack('610 Diamonds')">Buy Now</button>
@@ -146,14 +187,11 @@ Buy Diamonds
 <h2>📦 Place Your Order</h2>
 
 <form onsubmit="sendOrder(event)">
-
 <input id="player" placeholder="Enter Free Fire Player ID" required>
-
 <input id="pack" placeholder="Selected Diamond Package" required readonly>
 
 <div class="payment-info">
 <h3>পেমেন্ট করুন</h3>
-
 <h4>🩷 bKash Personal</h4>
 <p>01305770348</p>
 <button type="button" onclick="copyNumber('01305770348')">Copy bKash</button>
@@ -163,7 +201,6 @@ Buy Diamonds
 <button type="button" onclick="copyNumber('01616986127')">Copy Nagad</button>
 </div>
 
-<label>Payment Method</label>
 <select id="payment" required>
 <option value="">Select Payment</option>
 <option value="bKash">bKash</option>
@@ -171,10 +208,9 @@ Buy Diamonds
 </select>
 
 <input id="sender" type="tel" placeholder="Your Payment Number" required>
-<input id="trxid" type="text" placeholder="Transaction ID" required>
+<input id="trxid" placeholder="Transaction ID" required>
 
-<button class="order" type="submit">Confirm Order</button>
-
+<button class="order" type="submit">CONFIRM ORDER</button>
 </form>
 </div>
 
@@ -212,7 +248,6 @@ Sender Number: ${sender}
 Transaction ID: ${trxid}`;
 
  const phone="8801305770348";
-
  window.location.href="https://wa.me/"+phone+"?text="+encodeURIComponent(message);
 }
 </script>
@@ -222,17 +257,16 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebas
 import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyA-pcxHR19xBzwundcvjcMKqmsoskp-Ass",
-  authDomain: "gemvora-bd.firebaseapp.com",
-  projectId: "gemvora-bd",
-  storageBucket: "gemvora-bd.firebasestorage.app",
-  messagingSenderId: "557880740195",
-  appId: "1:557880740195:web:f0e19609a1c82adf7d6b56"
+ apiKey: "AIzaSyA-pcxHR19xBzwundcvjcMKqmsoskp-Ass",
+ authDomain: "gemvora-bd.firebaseapp.com",
+ projectId: "gemvora-bd",
+ storageBucket: "gemvora-bd.firebasestorage.app",
+ messagingSenderId: "557880740195",
+ appId: "1:557880740195:web:f0e19609a1c82adf7d6b56"
 };
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
-
 console.log("GEMVORA BD Firebase Connected!");
 </script>
 
