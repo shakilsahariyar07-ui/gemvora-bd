@@ -217,5 +217,24 @@ Transaction ID: ${trxid}`;
 }
 </script>
 
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyA-pcxHR19xBzwundcvjcMKqmsoskp-Ass",
+  authDomain: "gemvora-bd.firebaseapp.com",
+  projectId: "gemvora-bd",
+  storageBucket: "gemvora-bd.firebasestorage.app",
+  messagingSenderId: "557880740195",
+  appId: "1:557880740195:web:f0e19609a1c82adf7d6b56"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+console.log("GEMVORA BD Firebase Connected!");
+</script>
+
 </body>
 </html>
