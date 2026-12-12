@@ -4,114 +4,248 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GEMVORA BD - Diamond Store</title>
+<title>GEMVORA BD - Premium Diamond Store</title>
 
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;margin:0;padding:0}
+
 body{
- margin:0;
  font-family:Arial,sans-serif;
- background:#090711;
+ background:#090713;
  color:white;
 }
+
 header{
- padding:20px 15px;
- background:#100c1d;
- border-bottom:1px solid #713cff;
+ background:#110c20;
+ padding:17px;
+ border-bottom:1px solid #854cff;
  display:flex;
  justify-content:space-between;
  align-items:center;
+ position:sticky;
+ top:0;
+ z-index:10;
 }
+
 header h1{
- margin:0;
- color:#b58aff;
+ color:#c69aff;
  font-size:23px;
 }
-header p{margin:5px 0 0;color:#aaa;font-size:12px}
-.logo{font-size:27px}
+
+header p{
+ color:#aaa;
+ font-size:10px;
+ margin-top:5px;
+ letter-spacing:2px;
+}
+
+.logo{font-size:30px}
+
 .hero{
  text-align:center;
- padding:55px 15px;
- background:radial-gradient(circle at top,#39206b,#100c1d 70%);
+ padding:65px 15px;
+ background:
+ radial-gradient(circle at top,#58269b,#17102c 55%,#090713);
 }
-.hero h2{font-size:30px;color:#d1b5ff}
-.hero p{color:#ccc}
-.hero button,.card button,.order{
- background:linear-gradient(135deg,#9b5cff,#6528df);
+
+.hero .tag{
+ display:inline-block;
+ padding:8px 15px;
+ border:1px solid #a56aff;
+ border-radius:30px;
+ color:#d8baff;
+ font-size:12px;
+ margin-bottom:18px;
+}
+
+.hero h2{
+ font-size:32px;
+ color:#e1caff;
+ margin-bottom:12px;
+}
+
+.hero p{
+ color:#ccc;
+ line-height:1.7;
+ margin-bottom:22px;
+}
+
+button{
+ cursor:pointer;
+ font-weight:bold;
+}
+
+.main-btn,.card button,.order{
+ background:linear-gradient(135deg,#b16aff,#7028e9);
  color:white;
  border:0;
  padding:13px 22px;
- border-radius:9px;
- font-weight:bold;
- cursor:pointer;
+ border-radius:10px;
+ box-shadow:0 4px 18px #8c40ff44;
 }
+
 .container{
  max-width:950px;
  margin:auto;
- padding:25px 15px;
+ padding:30px 15px;
 }
-.container h2{
+
+.section-title{
  text-align:center;
- color:#c39aff;
+ color:#d0aaff;
+ font-size:23px;
  margin-bottom:25px;
 }
+
 .products{
  display:grid;
  grid-template-columns:repeat(2,1fr);
- gap:14px;
+ gap:13px;
 }
+
 .card{
- background:linear-gradient(145deg,#201632,#120e20);
- border:1px solid #51317d;
- padding:20px 10px;
+ background:linear-gradient(145deg,#211634,#110d1d);
+ border:1px solid #573483;
  border-radius:15px;
+ padding:20px 12px;
  text-align:center;
- box-shadow:0 5px 18px #0005;
+ transition:.3s;
 }
-.diamond{font-size:32px}
-.card h3{color:#d0b2ff}
+
+.card:hover{
+ transform:translateY(-5px);
+ border-color:#bc82ff;
+ box-shadow:0 5px 25px #8c40ff30;
+}
+
+.diamond{
+ font-size:37px;
+ margin-bottom:10px;
+}
+
+.card h3{
+ color:#d6baff;
+ font-size:17px;
+}
+
+.card p{
+ color:#aaa;
+ font-size:12px;
+ margin:9px 0;
+}
+
 .price{
- font-size:22px;
- color:#b9ffdc;
+ color:#8effc3!important;
+ font-size:23px!important;
  font-weight:bold;
 }
-.card button{width:100%;padding:11px 5px}
+
+.card button{
+ width:100%;
+ margin-top:10px;
+ padding:11px 5px;
+}
+
+.order-section{
+ background:#120d20;
+ border:1px solid #56357e;
+ border-radius:17px;
+ padding:20px;
+}
+
 input,select{
  width:100%;
  padding:14px;
  margin:8px 0;
- border-radius:8px;
- border:1px solid #60458b;
- background:#171125;
+ border-radius:9px;
+ border:1px solid #62468a;
+ background:#1c142b;
  color:white;
+ font-size:14px;
+ outline:none;
 }
-.payment-info{
- background:#1a1328;
- border:1px solid #51317d;
- padding:17px;
- margin:15px 0;
- border-radius:12px;
+
+input:focus,select:focus{
+ border-color:#b47aff;
+}
+
+input::placeholder{
+ color:#aaa;
+}
+
+.payment-grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:12px;
+ margin:18px 0;
+}
+
+.payment-card{
+ background:#21172f;
+ border:1px solid #65428d;
+ border-radius:13px;
+ padding:17px 8px;
  text-align:center;
 }
-.payment-info h3{color:#c39aff}
-.payment-info button{
- background:#6e39c8;
+
+.payment-card h3{
+ margin-bottom:12px;
+}
+
+.payment-card img{
+ width:75px;
+ height:45px;
+ object-fit:contain;
+ background:white;
+ border-radius:7px;
+ padding:4px;
+}
+
+.payment-card p{
+ margin:12px 0;
+ font-weight:bold;
+ letter-spacing:1px;
+}
+
+.copy-btn{
+ background:#7041ae;
  color:white;
  border:0;
- padding:10px 15px;
+ padding:9px 12px;
  border-radius:7px;
 }
-.order{width:100%;margin-top:12px}
+
+.order{
+ width:100%;
+ margin-top:15px;
+ font-size:16px;
+ padding:15px;
+}
+
+.notice{
+ color:#cbb5e8;
+ background:#21172f;
+ border-radius:9px;
+ padding:12px;
+ font-size:12px;
+ line-height:1.7;
+ margin-bottom:15px;
+}
+
 footer{
  text-align:center;
- padding:25px;
- background:#100c1d;
- color:#aaa;
- margin-top:30px;
+ padding:30px 15px;
+ background:#110c20;
  border-top:1px solid #51317d;
+ color:#aaa;
+ line-height:2;
+ margin-top:30px;
+ font-size:13px;
 }
-@media(min-width:600px){
+
+@media(min-width:650px){
  .products{grid-template-columns:repeat(3,1fr)}
+ .hero h2{font-size:42px}
 }
 </style>
 </head>
@@ -119,131 +253,165 @@ footer{
 <body>
 
 <header>
-<div>
-<h1>💎 GEMVORA BD</h1>
-<p>YOUR GAMING TOP-UP STORE</p>
-</div>
-<div class="logo">🎮</div>
+ <div>
+  <h1>💎 GEMVORA BD</h1>
+  <p>PREMIUM GAMING STORE</p>
+ </div>
+ <div class="logo">🎮</div>
 </header>
 
 <section class="hero">
-<h2>Level Up Your Game!</h2>
-<p>আপনার পছন্দের Free Fire Diamond কিনুন সহজেই।</p>
-<button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
-BUY DIAMONDS
-</button>
+ <div class="tag">🔥 BEST DIAMOND TOP-UP STORE</div>
+ <h2>Level Up Your Game!</h2>
+ <p>আপনার পছন্দের Free Fire Diamonds কিনুন<br>
+ সহজে এবং দ্রুত অর্ডার করুন।</p>
+ <button class="main-btn"
+ onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">
+ BUY DIAMONDS
+ </button>
 </section>
 
 <div class="container" id="products">
-<h2>💎 Diamond Packages</h2>
-<div class="products">
+ <h2 class="section-title">💎 PREMIUM DIAMOND PACKAGES</h2>
 
-<div class="card">
-<div class="diamond">💎</div>
-<div class="container" id="products">
-<h2>💎 PREMIUM DIAMOND PACKAGES</h2>
-<div class="products">
+ <div class="products">
 
-<div class="card">
-<div class="diamond">💎</div>
-<h3>25 Diamonds</h3>
-<p>Starter Pack</p>
-<p class="price">৳ 25</p>
-<button onclick="selectPack('25 Diamonds')">🛒 Buy Now</button>
+  <div class="card">
+   <div class="diamond">💎</div>
+   <h3>25 Diamonds</h3>
+   <p>Starter Pack</p>
+   <p class="price">৳ 25</p>
+   <button onclick="selectPack('25 Diamonds')">BUY NOW</button>
+  </div>
+
+  <div class="card">
+   <div class="diamond">💎</div>
+   <h3>50 Diamonds</h3>
+   <p>Value Pack</p>
+   <p class="price">৳ 40</p>
+   <button onclick="selectPack('50 Diamonds')">BUY NOW</button>
+  </div>
+
+  <div class="card">
+   <div class="diamond">💎</div>
+   <h3>115 Diamonds</h3>
+   <p>Popular Pack 🔥</p>
+   <p class="price">৳ 80</p>
+   <button onclick="selectPack('115 Diamonds')">BUY NOW</button>
+  </div>
+
+  <div class="card">
+   <div class="diamond">💎</div>
+   <h3>240 Diamonds</h3>
+   <p>Best Value ⭐</p>
+   <p class="price">৳ 160</p>
+   <button onclick="selectPack('240 Diamonds')">BUY NOW</button>
+  </div>
+
+  <div class="card">
+   <div class="diamond">💎</div>
+   <h3>355 Diamonds</h3>
+   <p>Premium Pack</p>
+   <p class="price">৳ 240</p>
+   <button onclick="selectPack('355 Diamonds')">BUY NOW</button>
+  </div>
+
+  <div class="card">
+   <div class="diamond">💎</div>
+   <h3>610 Diamonds</h3>
+   <p>Mega Pack 👑</p>
+   <p class="price">৳ 400</p>
+   <button onclick="selectPack('610 Diamonds')">BUY NOW</button>
+  </div>
+
+ </div>
 </div>
 
-<div class="card">
-<div class="diamond">💎</div>
-<h3>50 Diamonds</h3>
-<p>Value Pack</p>
-<p class="price">৳ 40</p>
-<button onclick="selectPack('50 Diamonds')">🛒 Buy Now</button>
-</div>
+<div class="container" id="order">
+ <h2 class="section-title">🛒 PLACE YOUR ORDER</h2>
 
-<div class="card">
-<div class="diamond">💎</div>
-<h3>115 Diamonds</h3>
-<p>Popular Pack 🔥</p>
-<p class="price">৳ 80</p>
-<button onclick="selectPack('115 Diamonds')">🛒 Buy Now</button>
-</div>
+ <div class="order-section">
 
-<div class="card">
-<div class="diamond">💎</div>
-<h3>240 Diamonds</h3>
-<p>Best Value ⭐</p>
-<p class="price">৳ 160</p>
-<button onclick="selectPack('240 Diamonds')">🛒 Buy Now</button>
-</div>
+  <div class="notice">
+   💳 প্রথমে নিচের নম্বরে পেমেন্ট করুন। তারপর আপনার
+   Player ID এবং Transaction ID দিয়ে অর্ডার কনফার্ম করুন।
+  </div>
 
-<div class="card">
-<div class="diamond">💎</div>
-<h3>355 Diamonds</h3>
-<p>Premium Pack</p>
-<p class="price">৳ 240</p>
-<button onclick="selectPack('355 Diamonds')">🛒 Buy Now</button>
-</div>
+  <div class="payment-grid">
 
-<div class="card">
-<div class="diamond">💎</div>
-<h3>610 Diamonds</h3>
-<p>Mega Pack 👑</p>
-<p class="price">৳ 400</p>
-<button onclick="selectPack('610 Diamonds')">🛒 Buy Now</button>
-</div>
+   <div class="payment-card">
+    <h3>🩷 bKash</h3>
+    <img src="https://raw.githubusercontent.com/helloanaroul/bd-mfs-logos/main/logos/bkash.png"
+    alt="bKash Logo">
+    <p>01305770348</p>
+    <button class="copy-btn" type="button"
+    onclick="copyNumber('01305770348')">COPY NUMBER</button>
+   </div>
 
-</div>
-</div>
-<h2>📦 Place Your Order</h2>
+   <div class="payment-card">
+    <h3>🧡 Nagad</h3>
+    <img src="https://raw.githubusercontent.com/mdmubarokhosin/Bd-MFS-Logo/refs/heads/main/logos/png/nagad.png"
+    alt="Nagad Logo">
+    <p>01616986127</p>
+    <button class="copy-btn" type="button"
+    onclick="copyNumber('01616986127')">COPY NUMBER</button>
+   </div>
 
-<form onsubmit="sendOrder(event)">
-<input id="player" placeholder="Enter Free Fire Player ID" required>
-<input id="pack" placeholder="Selected Diamond Package" required readonly>
+  </div>
 
-<div class="payment-info">
-<h3>পেমেন্ট করুন</h3>
-<h4
-<button type="button" onclick="copyNumber('01616986127')">Copy Nagad</button>
-</div>
+  <form onsubmit="sendOrder(event)">
 
-<select id="payment" required>
-<option value="">Select Payment</option>
-<option value="bKash">bKash</option>
-<option value="Nagad">Nagad</option>
-</select>
-<h4>🩷 bKash Personal</h4>
-<img src="https://raw.githubusercontent.com/helloanaroul/bd-mfs-logos/main/logos/bkash.png"
-alt="bKash Logo" width="100">
-<p>01305770348</p>
-<button type="button" onclick="copyNumber('01305770348')">Copy bKash</button>
+   <input id="player"
+   placeholder="Free Fire Player ID"
+   required>
 
-<h4>🧡 Nagad Personal</h4>
-<img src="https://raw.githubusercontent.com/mdmubarokhosin/Bd-MFS-Logo/refs/heads/main/logos/png/nagad.png"
-     alt="Nagad Logo" width="100">
-<p>01616986127</p>
-<button type="button" onclick="copyNumber('01616986127')">Copy Nagad</button>
-<input id="sender" type="tel" placeholder="Your Payment Number" required>
-<input id="trxid" placeholder="Transaction ID" required>
+   <input id="pack"
+   placeholder="Selected Diamond Package"
+   required readonly>
 
-<button class="order" type="submit">CONFIRM ORDER</button>
-</form>
+   <select id="payment" required>
+    <option value="">Select Payment Method</option>
+    <option value="bKash">bKash</option>
+    <option value="Nagad">Nagad</option>
+   </select>
+
+   <input id="sender" type="tel"
+   placeholder="Your Payment Number" required>
+
+   <input id="trxid"
+   placeholder="Transaction ID" required>
+
+   <button class="order" type="submit">
+    CONFIRM ORDER 🚀
+   </button>
+
+  </form>
+ </div>
 </div>
 
 <footer>
-<p>© 2026 GEMVORA BD</p>
-<p>All Rights Reserved</p>
+ <h3>💎 GEMVORA BD</h3>
+ <p>YOUR GAMING TOP-UP STORE</p>
+ <p>© 2026 GEMVORA BD</p>
+ <p>All Rights Reserved</p>
 </footer>
 
 <script>
 function selectPack(name){
  document.getElementById('pack').value=name;
- document.getElementById('player').scrollIntoView({behavior:'smooth'});
+ document.getElementById('order').scrollIntoView({
+  behavior:'smooth'
+ });
 }
 
 function copyNumber(number){
- navigator.clipboard.writeText(number)
- .then(()=>alert('Number copied!'))
- .catch(()=>alert('Copy হয়নি। নম্বরটি হাতে কপি করুন।'));
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(number)
+  .then(()=>alert('Number copied!'))
+  .catch(()=>alert('নম্বরটি হাতে কপি করুন: '+number));
+ }else{
+  alert('নম্বরটি কপি করুন: '+number);
+ }
 }
 
 function sendOrder(event){
@@ -263,7 +431,9 @@ Sender Number: ${sender}
 Transaction ID: ${trxid}`;
 
  const phone="8801305770348";
- window.location.href="https://wa.me/"+phone+"?text="+encodeURIComponent(message);
+
+ window.location.href=
+ "https://wa.me/"+phone+"?text="+encodeURIComponent(message);
 }
 </script>
 
@@ -282,6 +452,7 @@ const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+
 console.log("GEMVORA BD Firebase Connected!");
 </script>
 
